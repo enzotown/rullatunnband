@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Rulla tunnband – lek med Kotten</title>
+<meta name="description" content="Rulla ett tunnband över ängen fram till Kotten. Håll fingret och släpp lagom – knuffa mjukt, inte för fort. Lek för barn 4–7 år.">
+<meta name="theme-color" content="#cfeaf6">
+<meta name="skolappar:kotten" content="top-left">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-06">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:title" content="Rulla tunnband">
+<meta property="og:description" content="Rulla tunnbandet ända fram till Kotten – lagom fort.">
+<meta property="og:image" content="https://rullatunnband.shipholm.dev/delningsbild.png">
+<meta property="og:type" content="website">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #cfeaf6; }
+  body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  canvas { display: block; touch-action: none; width: 100vw; height: 100vh; }
+  #vuxen {
+    position: fixed; left: 10px; bottom: 8px; z-index: 5;
+    font: 500 12px/1.35 ui-rounded, 'Trebuchet MS', system-ui, sans-serif;
+    color: rgba(61,53,41,0.62); max-width: min(340px, 62vw);
+  }
+  #vuxen summary {
+    cursor: pointer; list-style: none; display: inline-block;
+    padding: 5px 10px; border-radius: 999px;
+    background: rgba(255,253,246,0.72); border: 1px solid rgba(61,53,41,0.14);
+  }
+  #vuxen summary::-webkit-details-marker { display: none; }
+  #vuxen[open] summary { background: rgba(255,253,246,0.94); }
+  #vuxen .ruta {
+    margin-top: 6px; padding: 10px 12px; border-radius: 12px;
+    background: rgba(255,253,246,0.94); border: 1px solid rgba(61,53,41,0.14);
+    max-height: 56vh; overflow: auto;
+  }
+  #vuxen h2 { font-size: 13px; margin: 0 0 4px; }
+  #vuxen p { margin: 0 0 6px; }
+  #vuxen a { color: #2f6b3d; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Rulla tunnband – en lek där du knuffar ett tunnband fram till Kotten"></canvas>
+
+<details id="vuxen">
+  <summary>För dig som är vuxen</summary>
+  <div class="ruta">
+    <h2>Rulla tunnband</h2>
+    <p>Ett gammalt rullspel: tunnbandet ska rulla hela vägen fram till Kotten. Barnet håller fingret på skärmen och släpper för att knuffa. Hur länge fingret hålls bestämmer hur hård knuffen blir – en mjuk knuff när bandet saktat in är lagom.</p>
+    <p>Bandet saktar in av sig självt. Knuffar man när det redan rullar fort välter det, och stannar det helt lägger det sig ner. Då reser Kotten upp det igen och leken fortsätter på samma ställe. Det finns ingen förlust, inga poäng som dras och ingen tid som tar slut.</p>
+    <p>Fyra sträckor, som blir längre och längre. Efter två vält på samma sträcka hjälper Kotten till med en mjuk knuff, så att det aldrig fastnar. Ljudet är inspelad röst; ingen talsyntes används.</p>
+    <p>Koppling till Lgr22: rörelse och rumsuppfattning, att pröva och anpassa kraft (idrott och hälsa), samt att följa en enkel instruktion och hålla kvar en uppgift en stund.</p>
+    <p><a href="larare.html">Mer för lärare och vuxna</a></p>
+  </div>
+</details>
+
+<script src="kotten.js"></script>
+<script src="sma-ljud.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+<script>
+  /* offline efter första besöket */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+</script>
+</body>
+</html>
